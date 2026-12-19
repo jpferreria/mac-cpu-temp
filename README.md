@@ -137,7 +137,30 @@ xattr -cr /Applications/cpu-temp.app
 
 ---
 
-### 2. Build & Install from Source
+### 2. Download `.dmg` Installer
+
+Download the pre-built macOS disk image directly from GitHub:
+
+- **[Download cpu-temp-v1.1.0.dmg](https://github.com/jpferreria/mac-cpu-temp/raw/main/resources/cpu-temp-v1.1.0.dmg)** *(Apple Silicon `arm64`, 49 KB)*
+
+**Installation steps:**
+1. Download `cpu-temp-v1.1.0.dmg`.
+2. Double-click the `.dmg` file and drag **`cpu-temp.app`** into the **`Applications`** folder.
+3. Launch **`cpu-temp`** from Spotlight (`Cmd + Space`) or `/Applications`.
+
+*If macOS Gatekeeper shows an unverified developer warning:*
+```bash
+xattr -cr /Applications/cpu-temp.app
+```
+
+**SHA-256 Checksum:**
+```text
+ce7f2c64195859e7b4d96431d3501165bed9662b37b02fe1d121410a8f0b5d67  cpu-temp-v1.1.0.dmg
+```
+
+---
+
+### 3. Build & Install from Source
 
 #### Prerequisites
 - macOS 12.0 Monterey or newer (tested through macOS 15+ / macOS 26+).
@@ -153,6 +176,9 @@ cd mac-cpu-temp
 # Build the app bundle
 make build
 
+# Package a .dmg installer
+make dmg
+
 # Run in background
 make run
 
@@ -167,7 +193,7 @@ make test
 
 ---
 
-### 3. CLI & Shortcuts Automation
+### 4. CLI & Shortcuts Automation
 
 Query thermal metrics directly from the command line, Shortcuts, or automation scripts without opening a window:
 
@@ -214,11 +240,14 @@ The codebase was audited and compiled with strict security measures:
 
 ```text
 .
-├── Makefile                   # Build, run, test, install, uninstall targets
+├── Makefile                   # Build, dmg, run, test, install, uninstall targets
 ├── build.sh                   # Hardened build script creating cpu-temp.app
+├── create-dmg.sh              # Packages cpu-temp.app into a verified .dmg installer
 ├── Info.plist                 # Bundle metadata (LSUIElement = true)
 ├── README.md                  # Documentation and architecture guide
 ├── cpu-temp-plan.md           # Architectural roadmap and design decisions
+├── resources/
+│   └── cpu-temp-v1.1.0.dmg    # Pre-built macOS .dmg installer (arm64)
 └── src/
     ├── main.m                 # App bootstrap, CLI flags, & accessory policy
     ├── AppDelegate.h/m        # Menu bar item, dynamic dropdown, & sleep observer

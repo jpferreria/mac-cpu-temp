@@ -3,13 +3,17 @@ BUILD_DIR = build
 APP_BUNDLE = $(BUILD_DIR)/$(APP_NAME).app
 INSTALL_DIR = $(HOME)/Applications
 
-.PHONY: all build run test install uninstall clean
+.PHONY: all build dmg run test install uninstall clean
 
 all: build
 
 build:
 	@chmod +x build.sh
 	@./build.sh
+
+dmg: build
+	@chmod +x create-dmg.sh
+	@./create-dmg.sh
 
 test: build
 	@echo "Testing $(APP_NAME) CLI & Apple Intelligence queries..."
