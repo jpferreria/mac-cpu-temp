@@ -6,7 +6,6 @@ A native, ultra-lightweight macOS menu bar utility designed specifically for App
 [![Architecture: arm64](https://img.shields.io/badge/arch-Apple%20Silicon%20(M1--M4)-brightgreen.svg)]()
 [![Permissions: Zero Root](https://img.shields.io/badge/permissions-zero%20root%20%2F%20no%20sudo-success.svg)]()
 [![Release](https://img.shields.io/github/v/release/jpferreria/mac-cpu-temp?color=blue)](https://github.com/jpferreria/mac-cpu-temp/releases)
-[![Homebrew Cask](https://img.shields.io/badge/homebrew-cask-orange.svg)](https://github.com/jpferreria/homebrew-tap)
 [![License: MIT](https://img.shields.io/badge/license-MIT-purple.svg)](LICENSE)
 
 ---
@@ -122,22 +121,7 @@ flowchart TD
 
 ## Installation & Usage
 
-### 1. Install via Homebrew (Recommended)
-
-You can install `cpu-temp` directly via Homebrew Cask:
-
-```bash
-brew install --cask jpferreria/tap/cpu-temp
-```
-
-*If macOS Gatekeeper shows an unverified developer warning:*
-```bash
-xattr -cr /Applications/cpu-temp.app
-```
-
----
-
-### 2. Download `.dmg` Installer
+### 1. Download `.dmg` Installer (Recommended)
 
 Download the pre-built macOS disk image directly from GitHub:
 
@@ -160,7 +144,7 @@ ce7f2c64195859e7b4d96431d3501165bed9662b37b02fe1d121410a8f0b5d67  cpu-temp-v1.1.
 
 ---
 
-### 3. Build & Install from Source
+### 2. Build & Install from Source
 
 #### Prerequisites
 - macOS 12.0 Monterey or newer (tested through macOS 15+ / macOS 26+).
@@ -193,7 +177,7 @@ make test
 
 ---
 
-### 4. CLI & Shortcuts Automation
+### 3. CLI & Shortcuts Automation
 
 Query thermal metrics directly from the command line, Shortcuts, or automation scripts without opening a window:
 
@@ -269,10 +253,7 @@ The codebase was audited and compiled with strict security measures:
 - **Does it require internet access?**
   No. `cpu-temp` makes zero network requests and does not link any network frameworks.
 - **How to uninstall?**
-  ```bash
-  brew uninstall --cask cpu-temp
-  # Or: make uninstall
-  ```
+  Move `/Applications/cpu-temp.app` to the Trash (or run `make uninstall` if installed to `~/Applications` from source).
 
 ---
 
